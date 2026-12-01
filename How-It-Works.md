@@ -756,6 +756,7 @@ A line about an upstream error leaves the error's text out if it holds a secret:
 | [internal/audit/audit.go](https://github.com/dbabi/agent-gateway/blob/main/internal/audit/audit.go) | The audit log | `Open`, `Forbid`, `Unforbid`, `Write`, `Reopen`, `ErrSecret` |
 | [internal/audit/quota.go](https://github.com/dbabi/agent-gateway/blob/main/internal/audit/quota.go) | A token bucket on one source's records, which counts those past it ([#97](https://github.com/dbabi/agent-gateway/issues/97)) | `Quota`, `NewQuota`, `Quota.Allow`, `Quota.Flush` |
 | [internal/audit/chain.go](https://github.com/dbabi/agent-gateway/blob/main/internal/audit/chain.go) | The hash chain: where a restart goes on from, and `audit verify`'s check of the files | `tail`, `Verify`, `Files`, `Break` |
+| [internal/metrics/metrics.go](https://github.com/dbabi/agent-gateway/blob/main/internal/metrics/metrics.go) | The Prometheus metrics ([#18](https://github.com/dbabi/agent-gateway/issues/18)), in the text format, written by hand. The gateway and the proxy count into one `Set`; each session's own counts sit in its `Session`. New code, not from agentbox. | `New`, `Set.Text`, `Set.ServeHTTP`, `Buckets` |
 | [scripts/](https://github.com/dbabi/agent-gateway/tree/main/scripts) | `check.sh`, `e2e-cli.sh`, `docker-quickstart.sh`, `bench.sh`, and the Lima VM config in `vm/` | |
 | [examples/docker/](https://github.com/dbabi/agent-gateway/tree/main/examples/docker) | The Docker quickstart's config, agent image and entrypoint | |
 
